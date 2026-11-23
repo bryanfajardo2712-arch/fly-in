@@ -1,4 +1,7 @@
 nb_drones: 8
 start_hub: hub 0 0
+end_hub: goal 1 2
+connection: hub-goal [max_link_capacity=2]
 hub: roof1 3 4 [zone=restricted color=red]
-connection: hub-roof1 [max_link_capacity=2]
+hub: roof2 4 4 [zone=restricted color=red]
+
