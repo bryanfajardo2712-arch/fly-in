@@ -32,6 +32,11 @@ class Connection:
     zone_b: Zone
     max_link_capacity: int = 1
 
+    @property
+    def name(self) -> str:
+        """Name of the connection, as writeen in the map file."""
+        return f"{self.zone_a.name}-{self.zone_b.name}"
+
 
 def read_max_drones(drones: str) -> int:
     """Convierte el texto de max_drones en un entero positivo."""

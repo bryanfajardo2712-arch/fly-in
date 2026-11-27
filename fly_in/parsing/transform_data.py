@@ -1,7 +1,7 @@
 from typing import Any
 from lark import Token, Transformer
-from models import Zone, ZoneRol, ZoneType, read_max_drones
-from models import Connection
+from fly_in.models import Zone, ZoneRol, ZoneType, read_max_drones
+from fly_in.models import Connection
 
 
 class HubTransformer(Transformer[Token, Zone]):
@@ -31,7 +31,7 @@ class HubTransformer(Transformer[Token, Zone]):
                 try:
                     zone_type = ZoneType(value)
                 except ValueError:
-                    raise ValueError(f"invalid zone type: '{value}")
+                    raise ValueError(f"invalid zone type: '{value}'")
             elif key == "color":
                 color = value
             elif key == "max_drones":

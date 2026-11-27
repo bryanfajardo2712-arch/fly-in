@@ -2,9 +2,9 @@ import sys
 from typing import NoReturn, cast
 from lark import Lark
 from lark.exceptions import UnexpectedInput, VisitError
-from larkgrammaty import HUB_GRAMMAR, CONNECTION_GRAMMAR, NB_GRAMMAR
-from models import Zone, Connection, ZoneRol
-from transform_data import (
+from fly_in.parsing.grammar import HUB_GRAMMAR, CONNECTION_GRAMMAR, NB_GRAMMAR
+from fly_in.models import Zone, Connection, ZoneRol
+from fly_in.parsing.transform_data import (
     HubTransformer,
     ConnectionTransformer,
     NbDronesTransformer)
@@ -133,9 +133,3 @@ class MapParser:
         if roles.count(ZoneRol.END_HUB) != 1:
             self._fail("Error: the map needs exactly one 'end_hub'")
         return zones, list(self.connections), nb_drones
-
-
-if __name__ == "__main__":
-    zones, connections, nb_drones = MapParser().parse("mapa1.txt")
-    print(zones)
-    print(connections)

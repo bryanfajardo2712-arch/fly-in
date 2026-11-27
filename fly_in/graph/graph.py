@@ -1,0 +1,49 @@
+from fly_in.models import Zone, Connection, ZoneRol, ZoneType
+from collections import deque
+
+
+class Graph:
+    """Network of zones and the connections between them"""
+    def __init__(self, zones: list[Zone],
+                 connections: list[Connection]) -> None:
+        """Store the zones and build the neighbors of each one."""
+        self.zones: dict[str, Zone] = {z.name: z for z in zones}
+        self.adjancy: dict[str, list[tuple[Zone, Connection]]] = {
+            z.name: [] for z in zones
+        }
+        for conn in connections:
+            self.adjancy[conn.zone_a.name].append((conn.zone_b, conn))
+            self.adjancy[conn.zone_b.name].append((conn.zone_a, conn))
+
+        self.start: Zone = next(z for z in zones
+                                if z.role == ZoneRol.START_HUB)
+        self.end: Zone = next(z for z in zones
+                              if z.role == ZoneRol.END_HUB)
+
+    def neighbors(self, zone: Zone) -> list[tuple[Zone, Connection]]:
+        """Return the zones that can be entered from a give zone"""
+        return [
+            (other, conn)
+            for other, conn in self.adjancy[zone.name]
+            if other.zone_type != ZoneType.BLOCKED
+        ]
+
+    def cost(self, zone: Zone) -> int:
+        """Return the number of turns needed to enter a zone"""
+        if zone.zone_type == ZoneType.RESTRICTED:
+            return 2
+        return 1
+
+    def is_reachable(self) -> bool:
+        """Return True if the end zone can be reached from the start."""
+        seen: set[str] = {self.start.name}
+        queue: deque[Zone] = deque([self.start])
+        while queue:
+            zone = queue.popleft()
+            if zone.name == self.end.name:
+                return True
+            for other, _ in self.neighbors(zone):
+                if other.name not in seen:
+                    seen.add(other.name)
+                    queue.append(other)
+        return False

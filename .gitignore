@@ -1,0 +1,5 @@
+# entorno virtual
+.envfly/
+
+#cache y compilados de pyhton 
+__pycache__/
