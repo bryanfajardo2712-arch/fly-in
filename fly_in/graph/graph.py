@@ -7,6 +7,7 @@ class Graph:
     def __init__(self, zones: list[Zone],
                  connections: list[Connection]) -> None:
         """Store the zones and build the neighbors of each one."""
+        self.connections: list[Connection] = connections
         self.zones: dict[str, Zone] = {z.name: z for z in zones}
         self.adjancy: dict[str, list[tuple[Zone, Connection]]] = {
             z.name: [] for z in zones
