@@ -5,12 +5,13 @@ class MapLayout:
     """Convert zone coordinates into pixel positions inside the window."""
 
     def __init__(self, zones: list[Zone], width: int, height: int,
-                 margin: int = 80) -> None:
+                 margin: int = 80, spread_factor: float = 1.0) -> None:
         """Store the zones and the free area of the window."""
         self.zones = zones
         self.width = width
         self.height = height
         self.margin = margin
+        self.spread_factor = spread_factor
 
     def positions(self) -> dict[str, tuple[int, int]]:
         """Return a dictionary: zone name -> (pixel_x, pixel_y)."""
@@ -25,7 +26,8 @@ class MapLayout:
         ratios = [usable / span
                   for usable, span in ((usable_w, span_x), (usable_h, span_y))
                   if span > 0]
-        scale = min(ratios) if ratios else 0.0
+        base_sacle = min(ratios) if ratios else 0.0
+        scale = base_sacle * self.spread_factor
 
         # Center the map in the window.
         offset_x = self.margin + (usable_w - span_x * scale) / 2
