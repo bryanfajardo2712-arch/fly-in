@@ -4,6 +4,9 @@ MAP ?= maps/mapa1.txt
 
 .PHONY: install run debug clean lint lint-strict test 
 
+virtual:
+	$(PYTHON) -m venv .venvfly
+	@echo "Entorno creado. Actívalo ejecutando: source .venvfly/bin/activate"
 install:
 	$(PYTHON) -m pip install -r requirements.txt
 
