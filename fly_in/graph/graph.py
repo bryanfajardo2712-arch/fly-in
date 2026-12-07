@@ -9,12 +9,12 @@ class Graph:
         """Store the zones and build the neighbors of each one."""
         self.connections: list[Connection] = connections
         self.zones: dict[str, Zone] = {z.name: z for z in zones}
-        self.adjancy: dict[str, list[tuple[Zone, Connection]]] = {
+        self.adjacency: dict[str, list[tuple[Zone, Connection]]] = {
             z.name: [] for z in zones
         }
         for conn in connections:
-            self.adjancy[conn.zone_a.name].append((conn.zone_b, conn))
-            self.adjancy[conn.zone_b.name].append((conn.zone_a, conn))
+            self.adjacency[conn.zone_a.name].append((conn.zone_b, conn))
+            self.adjacency[conn.zone_b.name].append((conn.zone_a, conn))
 
         self.start: Zone = next(z for z in zones
                                 if z.role == ZoneRol.START_HUB)
@@ -25,7 +25,7 @@ class Graph:
         """Return the zones that can be entered from a give zone"""
         return [
             (other, conn)
-            for other, conn in self.adjancy[zone.name]
+            for other, conn in self.adjacency[zone.name]
             if other.zone_type != ZoneType.BLOCKED
         ]
 
