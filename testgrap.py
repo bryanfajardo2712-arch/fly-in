@@ -11,21 +11,18 @@ def main() -> None:
 
     path = pathfinder.dijkstra()
 
-    if not path:
-        print("No path found.")
-        return
+    paths = pathfinder.find_paths()
 
-    total_cost = 0
+    print(f"Total paths found: {len(paths)}")
 
-    for name in path[1:]:
-        zone = graph.zones[name]
-        total_cost += graph.cost(zone)
+    for i, path in enumerate(paths, start=1):
+        cost = sum(
+            graph.cost(graph.zones[name])
+            for name in path[1:]
+        )
 
-    print("Path:", path)
-    print("Route:", " -> ".join(path))
-    print("Total connections:", len(path) - 1)
-    print("Total turns:", total_cost)
-    print("Total drones:", nb_drones)
+        print(f"Path {i}: {' -> '.join(path)}")
+        print(f"Cost: {cost} turns")
 
 
 if __name__ == "__main__":
