@@ -1,7 +1,8 @@
 from typing import Any
+
 from lark import Token, Transformer
-from fly_in.models import Zone, ZoneRol, ZoneType, read_max_drones
-from fly_in.models import Connection
+
+from fly_in.models import Connection, Zone, ZoneRol, ZoneType, read_max_drones
 
 
 class HubTransformer(Transformer[Token, Zone]):

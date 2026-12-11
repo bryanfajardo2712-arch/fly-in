@@ -47,3 +47,29 @@ def read_max_drones(drones: str) -> int:
     if num_drones <= 0:
         raise ValueError(f"'max_drones' must be a positive number: '{drones}'")
     return num_drones
+
+@dataclass
+class Drone:
+    """Represent a drone traveling through the network."""
+    id: int
+    path: list[str]
+    path_index: int = 0
+    remaining_turns: int = 0
+
+    @property
+    def current_zone(self) -> str:
+        """Return the last zone reached by the drone."""
+        return self.path[self.path_index]
+
+    @property
+    def finished(self) -> bool:
+        """Return whether the drone has reached its destination. """
+        return self.path_index == len(self.path) - 1
+            
+
+    @property
+    def next_zone(self) -> str | None:
+        """Return the next zone in the assigned path."""
+        if self.finished:
+            return None
+        return self.path[self.path_index + 1]

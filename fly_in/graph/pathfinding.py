@@ -1,8 +1,8 @@
-from heapq import heappush, heappop
-from fly_in.graph.graph import Graph
-from fly_in.models import ZoneType
-from fly_in.models import Connection
 from collections import deque
+from heapq import heappop, heappush
+
+from fly_in.graph.graph import Graph
+from fly_in.models import Connection, ZoneType
 
 
 class Pathfinder:
@@ -85,15 +85,17 @@ class Pathfinder:
 
         return connections
 
-    def find_paths(self, max_paths: int = 20) -> list[list[str]]:
+    def find_paths(self, max_paths: int = 20, max_searches: int = 200) -> list[list[str]]:
         """Find the shortest path and alternative routes."""
         paths: list[list[str]] = []
 
         queue: deque[frozenset[str]] = deque([frozenset()])
         seen: set[frozenset[str]] = {frozenset()}
+        searches = 0
 
-        while queue and len(paths) < max_paths:
+        while queue and len(paths) < max_paths and searches < max_searches:
             excluded = queue.popleft()
+            searches += 1
 
             path = self.dijkstra(set(excluded))
 
@@ -108,5 +110,14 @@ class Pathfinder:
 
                 if new_exclude not in seen:
                     seen.add(new_exclude)
+        
                     queue.append(new_exclude)
+        paths.sort(key=self.path_cost)
         return paths
+
+    def path_cost(self, path: list[str]) -> int:
+        """Return the total number of turns required by a path."""
+        return sum(
+            self.graph.cost(self.graph.zones[name])
+            for name in path[1:]
+        )

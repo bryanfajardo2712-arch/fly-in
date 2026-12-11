@@ -1,6 +1,8 @@
-from fly_in.parsing.map_parser import MapParser
 from fly_in.graph.graph import Graph
 from fly_in.graph.pathfinding import Pathfinder
+from fly_in.models import Drone
+from fly_in.parsing.map_parser import MapParser
+from fly_in.simulation.simulation import Simulation
 
 
 def main() -> None:
@@ -11,18 +13,26 @@ def main() -> None:
 
     path = pathfinder.dijkstra()
 
-    paths = pathfinder.find_paths()
+    if not path:
+        print("No path found.")
+        return
 
-    print(f"Total paths found: {len(paths)}")
+    drones = [
+        Drone(id=i + 1, path=path)
+        for i in range(nb_drones)
+    ]
 
-    for i, path in enumerate(paths, start=1):
-        cost = sum(
-            graph.cost(graph.zones[name])
-            for name in path[1:]
-        )
+    simulation = Simulation(graph, drones)
 
-        print(f"Path {i}: {' -> '.join(path)}")
-        print(f"Cost: {cost} turns")
+    while not simulation.finished:
+        simulation.step()
+
+        print(f"Turn {simulation.turn}")
+
+        for drone in simulation.drones:
+            print(f"D{drone.id}: {drone.current_zone}")
+
+    print(f"Total turns: {simulation.turn}")
 
 
 if __name__ == "__main__":

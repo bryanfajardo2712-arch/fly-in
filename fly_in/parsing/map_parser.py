@@ -1,13 +1,16 @@
 import sys
 from typing import NoReturn, cast
+
 from lark import Lark
 from lark.exceptions import UnexpectedInput, VisitError
-from fly_in.parsing.grammar import HUB_GRAMMAR, CONNECTION_GRAMMAR, NB_GRAMMAR
-from fly_in.models import Zone, Connection, ZoneRol
+
+from fly_in.models import Connection, Zone, ZoneRol
+from fly_in.parsing.grammar import CONNECTION_GRAMMAR, HUB_GRAMMAR, NB_GRAMMAR
 from fly_in.parsing.transform_data import (
-    HubTransformer,
     ConnectionTransformer,
-    NbDronesTransformer)
+    HubTransformer,
+    NbDronesTransformer,
+)
 
 
 class MapParser:
