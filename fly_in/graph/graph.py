@@ -1,5 +1,6 @@
-from fly_in.models import Zone, Connection, ZoneRol, ZoneType
 from collections import deque
+
+from fly_in.models import Connection, Zone, ZoneRol, ZoneType
 
 
 class Graph:
@@ -48,3 +49,19 @@ class Graph:
                     seen.add(other.name)
                     queue.append(other)
         return False
+    
+    def get_connection(
+        self,
+        origin: str,
+        target: str
+        ) -> Connection:
+        """Return the connection between two adjacent zones."""
+        zone = self.zones[origin]
+
+        for neighbor, connection in self.neighbors(zone):
+            if neighbor.name == target:
+                return connection
+
+        raise ValueError(
+            f"No connection between {origin} and {target}"
+        )

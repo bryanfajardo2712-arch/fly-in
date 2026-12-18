@@ -73,3 +73,8 @@ class Drone:
         if self.finished:
             return None
         return self.path[self.path_index + 1]
+
+    @property
+    def in_transit(self) -> bool:
+        """Return wheter the drone is crossing a connection."""
+        return self.remaining_turns > 0
